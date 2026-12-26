@@ -13,7 +13,7 @@ jobs:
         with:
           gradle-version: "8.7"
       - run: |
-          ZIP=$(ls vmouse*.zip | sort -V | tail -n1)
+          ZIP=$(ls | grep -E '^vmousev[0-9]+\.zip$' | sort -V | tail -n1)
           echo "NAMA=${ZIP%.zip}" >> "$GITHUB_ENV"
           unzip -o "$ZIP" -d project
       - run: gradle -p project assembleDebug
